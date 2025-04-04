@@ -10,6 +10,7 @@ public class NFC : MonoBehaviour
 
     public string tagID;
     public Text tag_output_text;
+    public Text type_text;
     public bool tagFound = false;
 
     private AndroidJavaObject mActivity;
@@ -34,6 +35,7 @@ public class NFC : MonoBehaviour
                     mActivity = new AndroidJavaClass("com.unity3d.player.UnityPlayer").GetStatic<AndroidJavaObject>("currentActivity"); // Activities open apps
                     mIntent = mActivity.Call<AndroidJavaObject>("getIntent");
                     sAction = mIntent.Call<String>("getAction"); // resulte are returned in the Intent object
+                    type_text.text = "Detected: " + sAction;
                     if (sAction == "android.nfc.action.NDEF_DISCOVERED")
                     {
                         Debug.Log("Tag of type NDEF");
