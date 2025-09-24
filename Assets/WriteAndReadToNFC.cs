@@ -131,8 +131,8 @@ public class WriteAndReadToNFC : MonoBehaviour
             // Generate a unique identifier (UUID)
             string uuid = Guid.NewGuid().ToString("N"); // "N" format removes hyphens
 
-            // Create unique floramis nfc tag data in the format of "FLORAMIS_<type>_#<uuid>"
-            string data = "FLORAMIS_" + selectedType + "_#" + uuid;
+            // Create unique floramis nfc tag data in the format of "FOCUS_FLORAMI_<type>_<uuid>"
+            string data = "FOCUS_FLORAMI_" + selectedType + "_" + uuid;
 
             bool writeSuccess = nfcPlugin.Call<bool>("writeNdefData", intent, data);
             if (writeSuccess)

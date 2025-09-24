@@ -881,7 +881,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: SnakePlant
+  m_text: OCEAN
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -1404,7 +1404,7 @@ MonoBehaviour:
   m_Text: 'Then press the button below to write to the NFC Tag
 
     It will end up
-    as FLORAMIS_<Type>_#<uuid>'
+    as FOCUS_FLORAMI_<type>_<uuid>'
 --- !u!222 &1038963407
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -1674,19 +1674,9 @@ MonoBehaviour:
   m_Value: 0
   m_Options:
     m_Options:
-    - m_Text: SnakePlant
+    - m_Text: OCEAN
       m_Image: {fileID: 0}
-    - m_Text: Aloe
-      m_Image: {fileID: 0}
-    - m_Text: Monstera
-      m_Image: {fileID: 0}
-    - m_Text: ChineseEvergreen
-      m_Image: {fileID: 0}
-    - m_Text: SpiderPlant
-      m_Image: {fileID: 0}
-    - m_Text: Cactus
-      m_Image: {fileID: 0}
-    - m_Text: SecretSnakePlant
+    - m_Text: JUNGLE
       m_Image: {fileID: 0}
   m_OnValueChanged:
     m_PersistentCalls:
