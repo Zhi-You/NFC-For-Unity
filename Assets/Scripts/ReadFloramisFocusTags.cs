@@ -36,6 +36,7 @@ public class ReadFloramisFocusTags : MonoBehaviour
 
 
     [Header("Florami Sprite Mapping")]
+    [SerializeField] private Sprite placeholderSprite;
     [SerializeField]
     private List<FloramiSpriteEntry> floramiSprites = new();
     private Dictionary<FocusFloramiType, Sprite> spriteLookup;
@@ -46,6 +47,7 @@ public class ReadFloramisFocusTags : MonoBehaviour
     [SerializeField] private Text uuidText;
 
     [SerializeField] private AudioSource scanSoundEffect;
+    [SerializeField] private AudioSource failSoundEffect;
 
     [SerializeField] private float cooldownDuration = 0.5f;
 
@@ -105,6 +107,7 @@ public class ReadFloramisFocusTags : MonoBehaviour
             {
                 nfcPlugin.Call("enableForegroundDispatch");
                 floramiTypeText.text = "Scan NFC tag...";
+                floramiImage.sprite = placeholderSprite;
                 uuidText.text = "";
             }
             else
@@ -143,7 +146,11 @@ public class ReadFloramisFocusTags : MonoBehaviour
                 {
                     floramiTypeText.text = "Error: Not a Focus Florami figure";
                     uuidText.text = "";
-                    floramiImage.sprite = null;
+                    floramiImage.sprite = placeholderSprite;
+
+                    // Play fail sound effect to feedback unsuccessful scan
+                    PlaySound(failSoundEffect);
+
                     return;
                 }
 
@@ -157,7 +164,11 @@ public class ReadFloramisFocusTags : MonoBehaviour
                 {
                     floramiTypeText.text = "Error: Invalid Florami tag format";
                     uuidText.text = "";
-                    floramiImage.sprite = null;
+                    floramiImage.sprite = placeholderSprite;
+
+                    // Play fail sound effect to feedback unsuccessful scan
+                    PlaySound(failSoundEffect);
+
                     return;
                 }
 
@@ -176,17 +187,16 @@ public class ReadFloramisFocusTags : MonoBehaviour
                     StartCoroutine(DisplayFloramiTypeAfterDelay(type));
 
                     // Play scan sound effect to feedback successful scan
-                    if (scanSoundEffect != null)
-                    {
-                        scanSoundEffect.Play();
-                    }
-
+                    PlaySound(scanSoundEffect);
                 }
                 else
                 {
-                    floramiTypeText.text = "Error:Unknown Florami type";
+                    floramiTypeText.text = "Error: Unknown Florami type";
                     uuidText.text = "";
-                    floramiImage.sprite = null;
+                    floramiImage.sprite = placeholderSprite;
+
+                    // Play fail sound effect to feedback unsuccessful scan
+                    PlaySound(failSoundEffect);
                 }
 
                 // // Clear the intent to prevent re-processing
@@ -238,6 +248,14 @@ public class ReadFloramisFocusTags : MonoBehaviour
 
         Debug.LogWarning($"No sprite found for {type}");
         return null;
+    }
+
+    private void PlaySound(AudioSource audioSource)
+    {
+        if (audioSource != null)
+        {
+            audioSource.Play();
+        }
     }
 
     // !note: to use this, click on the 3 dots on the top right corner of ReadFloramisFocusTags component in the inspector and select "Auto Populate Missing Floramis"
