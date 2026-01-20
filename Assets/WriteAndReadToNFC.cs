@@ -144,9 +144,9 @@ public class WriteAndReadToNFC : MonoBehaviour
                 informationText.text = "Failed to write data to NFC tag.";
             }
 
-            // Clear the intent after writing
-            Invoke("ClearIntent", 3f);
-            intent = null; // Reset intent to null to avoid reprocessing
+            // // Clear the intent after writing
+            // Invoke("ClearIntent", 3f);
+            // intent = null; // Reset intent to null to avoid reprocessing
 
             EnableWriteButton(false); // Deactivate write button in UI
         }
