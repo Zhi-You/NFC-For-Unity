@@ -101,9 +101,8 @@ public class WriteAndReadToNFC : MonoBehaviour
 
                     EnableWriteButton(true); // Activate write button in UI
 
-                    // Clear the intent to prevent re-processing
-                    AndroidJavaObject newIntent = new AndroidJavaObject("android.content.Intent");
-                    currentActivity.Call("setIntent", newIntent);
+                    // Clear the intent after a delay to allow user to write first and read again
+                    Invoke("ClearIntent", 6f);
                 }
             }
         }
@@ -144,9 +143,8 @@ public class WriteAndReadToNFC : MonoBehaviour
                 informationText.text = "Failed to write data to NFC tag.";
             }
 
-            // // Clear the intent after writing
-            // Invoke("ClearIntent", 3f);
-            // intent = null; // Reset intent to null to avoid reprocessing
+            // Clear the intent after writing
+            ClearIntent();
 
             EnableWriteButton(false); // Deactivate write button in UI
         }
@@ -165,6 +163,7 @@ public class WriteAndReadToNFC : MonoBehaviour
             // Clear the intent to prevent re-processing
             AndroidJavaObject newIntent = new AndroidJavaObject("android.content.Intent");
             currentActivity.Call("setIntent", newIntent);
+            intent = null; // Reset intent to null to avoid reprocessing
         }
     }
 }
