@@ -145,8 +145,7 @@ public class WriteAndReadToNFC : MonoBehaviour
             }
 
             // Clear the intent after writing
-            AndroidJavaObject newIntent = new AndroidJavaObject("android.content.Intent");
-            currentActivity.Call("setIntent", newIntent);
+            Invoke("ClearIntent", 3f);
             intent = null; // Reset intent to null to avoid reprocessing
 
             EnableWriteButton(false); // Deactivate write button in UI
@@ -157,5 +156,15 @@ public class WriteAndReadToNFC : MonoBehaviour
     {
         // Reference your UI button here
         writeButton.interactable = enable;
+    }
+
+    private void ClearIntent()
+    {
+        if (currentActivity != null)
+        {
+            // Clear the intent to prevent re-processing
+            AndroidJavaObject newIntent = new AndroidJavaObject("android.content.Intent");
+            currentActivity.Call("setIntent", newIntent);
+        }
     }
 }
