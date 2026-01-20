@@ -141,34 +141,30 @@ public class ReadFloramisFocusTags : MonoBehaviour
                 if (string.IsNullOrEmpty(ndefData))
                     return;
 
+                Debug.Log("NDEF Data: " + ndefData);
+
+                // As we cant assume NFC payload starts with our prefix, we need to find it first
+                int prefixIndex = ndefData.IndexOf(PREFIX, StringComparison.Ordinal);
+
                 // Display error message if NFC tag does not contain Focus Florami data 
-                if (!ndefData.StartsWith(PREFIX))
+                if (prefixIndex < 0)
                 {
-                    floramiTypeText.text = "Error: Not a Focus Florami figure";
-                    uuidText.text = "";
-                    floramiImage.sprite = placeholderSprite;
-
-                    // Play fail sound effect to feedback unsuccessful scan
-                    PlaySound(failSoundEffect);
-
+                    InvalidScan("Error: Not a Focus Florami figure");
                     return;
                 }
 
-                // Remove prefix
-                string payload = ndefData.Substring(PREFIX.Length);
+                // Extract only the Florami payload
+                string floramiPayload = ndefData.Substring(prefixIndex);
+
+                // Remove prefix to process remaining data
+                string payload = floramiPayload.Substring(PREFIX.Length);
 
                 // Split remaining parts
                 string[] parts = payload.Split('_');
 
                 if (parts.Length < 2)
                 {
-                    floramiTypeText.text = "Error: Invalid Florami tag format";
-                    uuidText.text = "";
-                    floramiImage.sprite = placeholderSprite;
-
-                    // Play fail sound effect to feedback unsuccessful scan
-                    PlaySound(failSoundEffect);
-
+                    InvalidScan("Error: Invalid Florami tag format");
                     return;
                 }
 
@@ -188,15 +184,12 @@ public class ReadFloramisFocusTags : MonoBehaviour
 
                     // Play scan sound effect to feedback successful scan
                     PlaySound(scanSoundEffect);
+
+                    ClearIntent();
                 }
                 else
                 {
-                    floramiTypeText.text = "Error: Unknown Florami type";
-                    uuidText.text = "";
-                    floramiImage.sprite = placeholderSprite;
-
-                    // Play fail sound effect to feedback unsuccessful scan
-                    PlaySound(failSoundEffect);
+                    InvalidScan("Error: Unknown Florami type");
                 }
             }
         }
@@ -204,6 +197,19 @@ public class ReadFloramisFocusTags : MonoBehaviour
         {
             floramiTypeText.text = "Error checking for NFC tag: " + ex.Message;
         }
+    }
+
+    private void InvalidScan(string errorMsg)
+    {
+        floramiTypeText.text = errorMsg;
+        uuidText.text = "";
+        floramiImage.sprite = placeholderSprite;
+
+        // Play fail sound effect to feedback unsuccessful scan
+        PlaySound(failSoundEffect);
+
+        // Clear the intent to allow re-scanning
+        ClearIntent();
     }
 
     private IEnumerator DisplayFloramiTypeAfterDelay(FocusFloramiType type)
