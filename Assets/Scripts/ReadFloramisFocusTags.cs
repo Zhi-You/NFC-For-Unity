@@ -198,11 +198,6 @@ public class ReadFloramisFocusTags : MonoBehaviour
                     // Play fail sound effect to feedback unsuccessful scan
                     PlaySound(failSoundEffect);
                 }
-
-                // // Clear the intent to prevent re-processing
-                // AndroidJavaObject newIntent = new AndroidJavaObject("android.content.Intent");
-                // currentActivity.Call("setIntent", newIntent);
-
             }
         }
         catch (Exception ex)
@@ -255,6 +250,16 @@ public class ReadFloramisFocusTags : MonoBehaviour
         if (audioSource != null)
         {
             audioSource.Play();
+        }
+    }
+
+    private void ClearIntent()
+    {
+        if (currentActivity != null)
+        {
+            // Clear the intent to prevent re-processing
+            AndroidJavaObject newIntent = new AndroidJavaObject("android.content.Intent");
+            currentActivity.Call("setIntent", newIntent);
         }
     }
 
