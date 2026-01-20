@@ -101,9 +101,9 @@ public class WriteAndReadToNFC : MonoBehaviour
 
                     EnableWriteButton(true); // Activate write button in UI
 
-                    // // Clear the intent to prevent re-processing
-                    // AndroidJavaObject newIntent = new AndroidJavaObject("android.content.Intent");
-                    // currentActivity.Call("setIntent", newIntent);
+                    // Clear the intent to prevent re-processing
+                    AndroidJavaObject newIntent = new AndroidJavaObject("android.content.Intent");
+                    currentActivity.Call("setIntent", newIntent);
                 }
             }
         }
